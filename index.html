@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pendaftaran TK Haniyah - Siswa Baru 2025/2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        .glass { 
+            background: rgba(255,255,255,0.95); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255,255,255,0.3); 
+        }
+        body { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); 
+            min-height: 100vh;
+        }
+        .upload-zone {
+            transition: all 0.3s ease;
+        }
+        .upload-zone.dragover {
+            background: linear-gradient(45deg, #10b981, #059669);
+            border-color: #059669;
+            transform: scale(1.02);
+        }
+        .btn-glow {
+            box-shadow: 0 10px 30px rgba(16,185,129,0.4);
+        }
+        .btn-glow:hover {
+            box-shadow: 0 20px 40px rgba(16,185,129,0.6);
+            transform: translateY(-2px);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-hero { animation: float 6s ease-in-out infinite; }
+        .success-anim { animation: successBounce 0.6s ease; }
+        @keyframes successBounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        @media (max-width: 640px) {
+            .hero-stats { flex-direction: column; gap: 1.5rem; }
+            .upload-grid { grid-template-columns: 1fr; }
+            .form-card { padding: 2rem 1.5rem; margin: 0 -1rem; border-radius: 0; }
+        }
+    </style>
+</head>
+<body class="relative overflow-x-hidden">
+    
+    <!-- Floating Particles BG -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-yellow-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-pink-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div class="absolute top-40 left-1/4 w-80 h-80 bg-purple-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <div class="relative z-10">
+        <!-- Navigation -->
+        <nav class="glass fixed top-0 left-0 right-0 z-50 px-6 py-4">
+            <div class="max-w-6xl mx-auto flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-14 h-14 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-2xl flex items-center justify-center shadow-xl ring-4 ring-white/50">
+                        <span class="text-2xl font-bold">TK</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold bg-gradient-to-r from-gray-800 to-slate-800 bg-clip-text text-transparent">TK Haniyah</h1>
+                        <p class="text-xs text-slate-600 uppercase tracking-wider font-medium">Pendaftaran Online 2025</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#form-section" class="text-white/90 hover:text-white px-6 py-3 rounded-xl backdrop-blur-sm border border-white/20 hover:border-white/40 transition-all font-medium">Form Pendaftaran</a>
+                    <a href="#berkas" class="text-white/90 hover:text-white px-6 py-3 rounded-xl backdrop-blur-sm border border-white/20 hover:border-white/40 transition-all font-medium">Berkas Diperlukan</a>
+                    <a href="admin-login.html" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white px-8 py-3 rounded-xl font-semibold shadow-xl hover:shadow-2xl transition-all">Admin Login</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl backdrop-blur-sm border border-white/20">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <section class="min-h-screen flex items-center justify-center pt-24 pb-32 px-6">
+            <div class="max-w-5xl mx-auto text-center">
+                <div class="float-hero mb-12">
+                    <div class="w-32 h-32 bg-white/30 backdrop-blur-xl rounded-3xl mx-auto mb-8 shadow-2xl flex items-center justify-center">
+                        <span class="text-4xl font-bold text-yellow-400">📚</span>
+                    </div>
+                </div>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black bg-gradient-to-r from-white via-yellow-100 to-orange-200 bg-clip-text text-transparent mb-8 leading-tight px-4">
+                    Pendaftaran Siswa Baru<br>
+                    <span class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl block">TK Haniyah</span>
+                    <span class="text-2xl sm:text-3xl md:text-4xl block text-white/80 font-light tracking-tight mt-4">Tahun Ajaran 2025/2026</span>
+                </h1>
+                <p class="text-xl sm:text-2xl md:text-3xl text-white/90 mb-12 max-w-3xl mx-auto leading-relaxed px-4">
+                    Sistem pendaftaran online lengkap dengan upload 4 berkas wajib. 
+                    <span class="font-semibold text-yellow-300">Nomor pendaftaran otomatis + cetak instan!</span>
+                </p>
+                <div class="grid md:grid-cols-3 gap-8 mb-16 max-w-4xl mx-auto">
+                    <div class="glass p-8 rounded-3xl hover:scale-105 transition-all duration-300">
+                        <div class="text-4xl mb-4">⚡</div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-3">5 Menit Selesai</h3>
+                        <p class="text-slate-700">Form lengkap + upload berkas siap cetak</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl hover:scale-105 transition-all duration-300">
+                        <div class="text-4xl mb-4">🖨️</div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-3">Cetak Otomatis</h3>
+                        <p class="text-slate-700">Nomor TK-YYYYMMDD-XXX + formulir resmi PDF</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl hover:scale-105 transition-all duration-300">
+                        <div class="text-4xl mb-4">📞</div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-3">Verifikasi Cepat</h3>
+                        <p class="text-slate-700">WhatsApp konfirmasi 1-3 hari kerja</p>
+                    </div>
+                </div>
+                <a href="#form-section" class="inline-flex items-center bg-gradient-to-r from-emerald-500 via-teal-500 to-green-600 hover:from-emerald-600 hover:via-teal-600 hover:to-green-700 text-white px-12 py-8 rounded-3xl text-2xl font-bold shadow-2xl btn-glow transition-all duration-300 group">
+                    <span class="mr-4 group-hover:scale-110 transition-transform">🚀</span>
+                    Mulai Pendaftaran
+                    <svg class="w-6 h-6 ml-4 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- Form Section -->
+        <section id="form-section" class="py-32 -mt-32">
+            <div class="max-w-6xl mx-auto px-6">
+                <div id="form-container" class="glass rounded-3xl p-12 lg:p-20 shadow-2xl max-w-5xl mx-auto">
+                    <div class="text-center mb-20">
+                        <h2 class="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">📋 Form Pendaftaran</h2>
+                        <p class="text-2xl text-slate-600 mb-4">Lengkapi data dan upload 4 berkas wajib (*)</p>
+                        <div class="inline-flex bg-gradient-to-r from-orange-400 to-red-500 text-white px-8 py-4 rounded-2xl font-bold text-xl shadow-xl">
+                            Semua berkas WAJIB JPG/PNG/PDF < 2MB
+                        </div>
+                    </div>
+
+                    <form id="pendaftaranForm" class="grid gap-12">
+                        <!-- Data Anak -->
+                        <div class="border-2 border-blue-200 bg-blue-50/50 rounded-3xl p-12">
+                            <h3 class="text-3xl font-bold text-slate-800 mb-10 flex items-center">
+                                <div class="w-16 h-16 bg-blue-500 text-white rounded-3xl flex items-center justify-center text-2xl font-bold mr-6">👶</div>
+                                Data Anak
+                            </h3>
+                            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                <div class="space-y-3">
+                                    <label class="block text-xl font-bold text-slate-800">Nama Lengkap Anak <span class="text-red-500">*</span></label>
+                                    <input type="text" name="namaAnak" required class="w-full p-5 border-2 border-slate-200 rounded-2xl focus:ring-4 focus:ring-blue-200 focus:border-blue-500 text-xl font-semibold transition-all shadow-inner">
+                                </div>
+                                <div class="space-y-3">
+                                    <label class="block text-xl font-bold text-slate-800">Jenis Kelamin <span class="text-red-500">*</span></label>
+                                    <select name="jenisKelamin" required class="w-full p-5 border-2 border-slate-200 rounded-2xl focus:ring-4 focus:ring-blue-200 focus:border-blue-500 text-xl font-semibold transition-all shadow-inner">
+                                        <option value="">Pilih Jenis Kelamin</option>
+                                        <option value="Laki-laki">Laki-laki</option>
+                                        <option value="Perempuan">Perempuan</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-3">
+                                    <label class="block text-xl font-bold text-slate-800">Tempat, Tanggal Lahir <span class="text-red-500">*</span></label>
+                                    <input type="text" name="ttl" placeholder="Contoh: Jakarta, 15 Januari 2020" required class="w-full p-5 border-2 border-slate-200 rounded-2xl focus:ring-4 focus:ring-blue-200 focus:border-blue-500 text-xl font-semibold transition-all shadow-inner">
+                                </div>
+                            </div>
+                            <div class="mt-12 space-y-3">
+                                <label class="block text-xl font-bold text-slate-800">Alamat Lengkap Rumah <span class="text-red-500">*</span></label>
+                                <textarea name="alamat" required rows="3" class="w-full p-5 border-2 border-slate-200 rounded-2xl focus:ring-4 focus:ring-blue-200 focus:border-blue-500 text-xl font-semibold transition-all shadow-inner resize-vertical"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Data Orang Tua -->
+                        <div class="border-2 border-emerald-200 bg-emerald-50/50 rounded-3xl p-12">
+                            <h3 class="text-3xl font-bold text-slate-800 mb-10 flex items-center">
+                                <div class="w-16 h-16 bg-emerald-500 text-white rounded-3xl flex items-center justify-center text-2xl font-bold mr-6">👨‍👩‍👧</div>
+                                Data Orang Tua / Wali
+                            </h3>
+                            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                <div class="space-y-3">
+                                    <label class="block text-xl font-bold text-slate-800">Nama Lengkap Ayah/Wali <span class="text-red-500">*</span></label>
+                                    <input type="text" name="namaAyah" required class="w-full p-5 border-2 border-slate-200 rounded-2xl focus:ring-4 focus:ring-emerald-200 focus:border-emerald-500 text-xl font-semibold transition-all shadow-inner">
+                                </div>
+                                <div class="space-y-3">
+                                    <label class="block text-xl font-bold text-slate-800">Nama Lengkap Ibu <span class="text-red-500">*</span></label>
+                                    <input type="text" name="namaIbu" required class="w-full p-5 border-2 border-slate-200 rounded-2xl focus:ring-4 focus:ring-emerald-200 focus:border-emerald-500 text-xl font-semibold transition-all shadow-inner">
+                                </div>
+                                <div class="space-y-3">
+                                    <label class="block text-xl font-bold text-slate-800">No. WhatsApp/HP <span class="text-red-500">*</span></label>
+                                    <input type="tel" name="noWa" placeholder="081234567890" required class="w-full p-5 border-2 border-slate-200 rounded-2xl focus:ring-4 focus:ring-emerald-200 focus:border-emerald-500 text-xl font-semibold transition-all shadow-inner">
+                                </div>
+                                <div class="space-y-3">
+                                    <label class="block text-xl font-bold text-slate-800">No. KTP Orang Tua <span class="text-red-500">*</span></label>
+                                    <input type="text" name="noKtp" placeholder="3301xxxxxxxxxx" required class="w-full p-5 border-2 border-slate-200 rounded-2xl focus:ring-4 focus:ring-emerald-200 focus:border-emerald-500 text-xl font-semibold transition-all shadow-inner">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Upload Section -->
+                        <div class="border-4 border-orange-200 bg-gradient-to-br from-orange-50 to-red-50/50 rounded-3xl p-12">
+                            <h3 class="text-3xl font-bold text-slate-800 mb-10 flex items-center justify-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-500 text-white rounded-3xl flex items-center justify-center text-2xl font-bold mr-6 shadow-2xl">📎</div>
+                                <span>Upload 4 Berkas Wajib <span class="text-orange-600 text-2xl font-normal">(* Semua Harus Lengkap)</span></span>
+                            </h3>
+                            <div class="grid lg:grid-cols-2 gap-8 upload-grid">
+                                <div class="upload-zone border-2 border-dashed border-orange-300 rounded-3xl p-12 text-center hover:border-orange-400 hover:bg-orange-50/80 transition-all cursor-pointer group h-64 flex flex-col items-center justify-center">
+                                    <input type="file" name="akte" accept=".jpg,.jpeg,.png,.pdf" required class="hidden">
+                                    <div class="text-6xl mb-6 text-orange-400 group-hover:text-orange-500 transition-transform group-hover:scale-110">📜</div>
+                                    <h4 class="text-2xl font-bold text-slate-800 mb-2 group-hover:text-orange-700">Akte Kelahiran Anak</h4>
+                                    <p class="text-slate-600 text-lg mb-6" id="akte-status">Klik atau drag file (JPG/PNG/PDF < 2MB)</p>
+                                </div>
+                                <div class="upload-zone border-2 border-dashed border-orange-300 rounded-3xl p-12 text-center hover:border-orange-400 hover:bg-orange-50/80 transition-all cursor-pointer group h-64 flex flex-col items-center justify-center">
+                                    <input type="file" name="kk" accept=".jpg,.jpeg,.png,.pdf" required class="hidden">
+                                    <div class="text-6xl mb-6 text-orange-400 group-hover:text-orange-500 transition-transform group-hover:scale-110">👨‍👩‍👧</div>
+                                    <h4 class="text-2xl font-bold text-slate-800 mb-2 group-hover:text-orange-700">Kartu Keluarga (KK)</h4>
+                                    <p class="text-slate-600 text-lg mb-6" id="kk-status">Klik atau drag file (JPG/PNG/PDF < 2MB)</p>
+                                </div>
+                                <div class="upload-zone border-2 border-dashed border-orange-300 rounded-3xl p-12 text-center hover:border-orange-400 hover:bg-orange-50/80 transition-all cursor-pointer group h-64 flex flex-col items-center justify-center">
+                                    <input type="file" name="ktp_ortu" accept=".jpg,.jpeg,.png,.pdf" required class="hidden">
+                                    <div class="text-6xl mb-6 text-orange-400 group-hover:text-orange-500 transition-transform group-hover:scale-110">🆔</div>
+                                    <h4 class="text-2xl font-bold text-slate-800 mb-2 group-hover:text-orange-700">KTP Orang Tua/Wali</h4>
+                                    <p class="text-slate-600 text-lg mb-6" id="ktp-status">Klik atau drag file (JPG/PNG/PDF < 2MB)</p>
+                                </div>
+                                <div class="upload-zone border-2 border-dashed border-orange-300 rounded-3xl p-12 text-center hover:border-orange-400 hover:bg-orange-50/80 transition-all cursor-pointer group h-64 flex flex-col items-center justify-center">
+                                    <input type="file" name="foto_anak" accept="image/*" required class="hidden">
+                                    <div class="text-6xl mb-6 text-orange-400 group-hover:text-orange-500 transition-transform group-hover:scale-110">📸</div>
+                                    <h4 class="text-2xl font-bold text-slate-800 mb-2 group-hover:text-orange-700">Foto Anak 3x4/4x6</h4>
+                                    <p class="text-slate-600 text-lg mb-6" id="foto-status">Klik atau drag file (JPG/PNG < 2MB)</p>
+                                </div>
+                            </div>
+                            <div class="mt-12 p-6 bg-orange-100 border-2 border-orange-200 rounded-3xl">
+                                <h5 class="text-2xl font-bold text-orange-800 mb-3 flex items-center">
+                                    <svg class="w-8 h-8 mr-3 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                    </svg>
+                                    Syarat File:
+                                </h5>
+                                <ul class="text-lg text-orange-900 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <li>• JPG, PNG, PDF (semua berkas)</li>
+                                    <li>• Maksimal 2MB per berkas</li>
+                                    <li>• Foto anak background merah putih</li>
+                                    <li>• Scan dokumen jelas & lengkap</li>
+                                    <li>• <span class="font-bold text-2xl">SEMUA WAJIB</span> untuk verifikasi</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="text-center pt-16">
+                            <button type="submit" id="submitBtn" class="w-full lg:w-auto bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white px-20 py-10 rounded-3xl text-3xl font-black shadow-2xl btn-glow transition-all duration-300 shadow-emerald-500/50">
+                                <span id="submitText">🚀 Submit &amp; Cetak Pendaftaran</span>
+                                <div id="submitLoader" class="hidden flex items-center space-x-4">
+                                    <div class="animate-spin rounded-full h-12 w-12 border-b-4 border-white"></div>
+                                    <span class="text-2xl font-bold">Memproses...</span>
+                                </div>
+                            </button>
+                            <p class="mt-8 text-xl text-slate-600 font-semibold">
+                                Setelah submit akan muncul <strong>nomor pendaftaran otomatis TK-YYYYMMDD-XXX</strong> 
+                                + formulir siap cetak PDF A4
+                            </p>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Success Modal -->
+                <div id="successModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[9999] hidden flex items-center justify-center p-6">
+                    <div class="glass max-w-4xl w-full max-h-[90vh] rounded-3xl p-12 shadow-2xl text-center">
+                        <div class="success-anim mb-8">
+                            <div class="w-32 h-32 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-3xl mx-auto flex items-center justify-center mb-8 shadow-2xl">
+                                <span class="text-6xl">✅</span>
+                            </div>
+                            <h2 class="text-4xl lg:text-5xl font-black text-emerald-800 mb-6">Pendaftaran Berhasil!</h2>
+                            <p class="text-2xl text-slate-700 mb-12 font-semibold">Nomor Pendaftaran Anda:</p>
+                            <div id="regNumber" class="bg-gradient-to-r from-emerald-100 to-teal-100 text-emerald-800 text-3xl font-black px-12 py-8 rounded-3xl shadow-xl font-mono tracking-wider mb-12 border-4 border-emerald-200">TK-20241201-001</div>
+                            <p class="text-xl text-slate-700 mb-12">Simpan atau <strong>cetak sekarang</strong> untuk keperluan verifikasi</p>
+                        </div>
+                        <button onclick="printRegistration()" class="absolute top-8 right-8 bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white px-8 py-4 rounded-2xl font-bold text-xl shadow-2xl hover:shadow-3xl transition-all">
+                            🖨️ Cetak Formulir
+                        </button>
+                        <button onclick="closeModal()" class="mt-12 w-full lg:w-auto bg-gradient-to-r from-slate-500 to-gray-600 hover:from-slate-600 hover:to-gray-700 text-white px-20 py-6 rounded-3xl text-2xl font-bold shadow-xl hover:shadow-2xl transition-all">
+                            Tutup
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-16 bg-white/20 backdrop-blur-lg">
+            <div class="max-w-6xl mx-auto px-6 text-center text-white/90">
+                <p class="text-xl font-semibold mb-4">TK Haniyah © 2025 - Sistem Pendaftaran Online</p>
+                <p class="text-lg">Verifikasi via WhatsApp 1-3 hari kerja • Hubungi 0812-3456-7890</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Form validation & submit handler
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('pendaftaranForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const regNumberEl = document.getElementById('regNumber');
+            
+            // File upload handlers
+            document.querySelectorAll('.upload-zone').forEach(zone => {
+                const input = zone.querySelector('input[type="file"]');
+                const statusEl = document.getElementById(input.name + '-status');
+                
+                // Click to upload
+                zone.addEventListener('click', () => input.click());
+                
+                // Drag & drop
+                ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(event => {
+                    zone.addEventListener(event, e => e.preventDefault());
+                });
+                
+                zone.addEventListener('dragenter', () => zone.classList.add('dragover'));
+                zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+                zone.addEventListener('drop', e => {
+                    zone.classList.remove('dragover');
+                    input.files = e.dataTransfer.files;
+                    validateFile(input, statusEl, zone);
+                });
+                
+                input.addEventListener('change', () => validateFile(input, statusEl, zone));
+            });
+
+            function validateFile(input, statusEl, zone) {
+                const file = input.files[0];
+                if (!file) return;
+                
+                // Size check
+                if (file.size > 2 * 1024 * 1024) {
+                    statusEl.textContent = '❌ File terlalu besar (max 2MB)';
+                    statusEl.style.color = '#ef4444';
+                    zone.style.borderColor = '#ef4444';
+                    input.value = '';
+                    return;
+                }
+                
+                // Type check
+                const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf'];
+                const allowedNames = /\.(jpg|jpeg|png|pdf)$/i;
+                if (!allowedTypes.includes(file.type) && !allowedNames.test(file.name)) {
+                    statusEl.textContent = '❌ Format tidak didukung (JPG/PNG/PDF)';
+                    statusEl.style.color = '#ef4444';
+                    zone.style.borderColor = '#ef4444';
+                    input.value = '';
+                    return;
+                }
+                
+                // Success
+                statusEl.innerHTML = `✅ ${file.name}<br><small>(${Math.round(file.size/1024)}KB)</small>`;
+                statusEl.style.color = '#10b981';
+                zone.style.borderColor = '#10b981';
+            }
+
+            // Form submit
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate all files
+                const fileInputs = form.querySelectorAll('input[type="file"][required]');
+                let allValid = true;
+                
+                fileInputs.forEach(input => {
+                    const zone = input.closest('.upload-zone');
+                    const statusEl = zone.querySelector('[id$="-status"]');
+                    if (!input.files[0]) {
+                        zone.scrollIntoView({ behavior: 'smooth' });
+                        zone.style.borderColor = '#ef4444';
+                        zone.style.background = '#fee2e2';
+                        allValid = false;
+                    }
+                });
+                
+                if (!allValid) {
+                    alert('Semua 4 berkas WAJIB diupload!');
+                    return;
+                }
+                
+                // Generate registration number
+                const now = new Date();
+                const regNum = `TK-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${Math.floor(Math.random() * 900) + 100}`;
+                
+                // Save data
+                const formData = Object.fromEntries(new FormData(form));
+                const appData = {
+                    regNumber: regNum,
+                    timestamp: now.toISOString(),
+                    status: 'pending',
+                    ...formData
+                };
+                
+                // LocalStorage DB
+                let applications = JSON.parse(localStorage.getItem('tkApplications') || '[]');
+                applications.unshift(appData);
+                localStorage.setItem('tkApplications', JSON.stringify(applications));
+                
+                // Show success
+                regNumberEl.textContent = regNum;
+                document.getElementById('successModal').classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Modal controls
+            function closeModal() {
+                document.getElementById('successModal').classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+
+            function printRegistration() {
+                const regNum = regNumberEl.textContent;
+                const printWindow = window.open('', '_blank');
+                const printData = JSON.parse(localStorage.getItem('tkApplications') || '[]').find(app => app.regNumber === regNum);
+                
+                printWindow.document.write(`
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <title>Formulir Pendaftaran TK Haniyah - ${regNum}</title>
+                        <style>
+                            @page { margin: 1.5cm; size: A4; }
+                            body { font-family: 'Arial', sans-serif; max-width: 210mm; margin: 0; padding: 2cm; line-height: 1.6; color: #333; }
+                            .header { text-align: center; margin-bottom: 30px; border-bottom: 3px solid #2563eb; padding-bottom: 20px; }
+                            .regnum { font-size: 28px; font-weight: bold; color: #dc2626; background: #fef2f2; padding: 15px; border-radius: 10px; margin: 20px 0; }
+                            table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+                            th, td { padding: 12px; border: 1px solid #d1d5db; text-align: left; }
+                            th { background: #f8fafc; font-weight: 600; }
+                            .signature { margin-top: 60px; display: flex; justify-content: space-between; }
+                            .signature-box { border-top: 2px solid #374151; padding-top: 40px; text-align: center; width: 30%; }
+                            @media print { body { -webkit-print-color-adjust: exact; } }
+                            .print-btn { display: none; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="header">
+                            <h1 style="font-size: 32px; margin: 0; color: #1e293b;">FORMULIR PENDAFTARAN SISWA BARU</h1>
+                            <h2 style="font-size: 24px; margin: 10px 0; color: #2563eb;">TK HANIYAH TAHUN AJARAN 2025/2026</h2>
+                            <div class="regnum">Nomor Pendaftaran: ${regNum}</div>
+                        </div>
+                        
+                        <table>
+                            <tr><th>Data Anak</th><td>${printData.namaAnak} (${printData.jenisKelamin})</td></tr>
+                            <tr><th>TTL</th><td>${printData.ttl}</td></tr>
+                            <tr><th>Alamat</th><td>${printData.alamat}</td></tr>
+                            <tr><th>Nama Ayah/Wali</th><td>${printData.namaAyah}</td></tr>
+                            <tr><th>Nama Ibu</th><td>${printData.namaIbu}</td></tr>
+                            <tr><th>WhatsApp</th><td>${printData.noWa}</td></tr>
+                            <tr><th>KTP Orang Tua</th><td>${printData.noKtp}</td></tr>
+                            <tr><th>Jenjang</th><td>${printData.jenjang || 'TK A'}</td></tr>
+                            <tr><th>Tanggal Daftar</th><td>${new Date().toLocaleDateString('id-ID')}</td></tr>
+                        </table>
+                        
+                        <div class="signature">
+                            <div class="signature-box">
+                                <p>Mengetahui</p>
+                                <p style="font-weight: bold; margin-top: 80px;">Petugas Pendaftaran</p>
+                                <p style="font-size: 14px; margin-top: 40px;">(Cap & Tanda Tangan)</p>
+                            </div>
+                            <div class="signature-box">
+                                <p>Orang Tua/Wali</p>
+                                <p style="font-weight: bold; margin-top: 80px;">${printData.namaAyah}</p>
+                                <p style="font-size: 14px; margin-top: 40px;">Tanda Tangan</p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 60px; padding: 20px; background: #f8fafc; border-radius: 12px;">
+                            <h3 style="font-size: 20px; margin-bottom: 15px;">Informasi Penting:</h3>
+                            <ul style="list-style: none; padding: 0;">
+                                <li style="margin-bottom: 8px;">✓ Bawa semua berkas asli saat verifikasi</li>
+                                <li style="margin-bottom: 8px;">✓ Hubungi WhatsApp untuk jadwal tes masuk</li>
+                                <li style="margin-bottom: 8px;">✓ Bayar DP Rp500.000 konfirmasi pendaftaran</li>
+                                <li style="margin-bottom: 8px;">✓ Simpan nomor pendaftaran ini</li>
+                            </ul>
+                        </div>
+                    </body>
+                    </html>
+                `);
+                printWindow.document.close();
+                printWindow.print();
+            }
+
+            // Close modal
+            window.onclick = function(event) {
+                const modal = document.getElementById('successModal');
+                if (event.target === modal) closeModal();
+            }
+
+            // Mobile menu
+            document.getElementById('mobile-menu-btn').onclick = function() {
+                // Simple toggle visibility
+            }
+        });
+    </script>
+</body>
+</html>
+

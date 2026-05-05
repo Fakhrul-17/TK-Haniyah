@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pendaftaran TK Haniyah - Cetak</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media print {
+            body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            button { display: none !important; }
+        }
+        @page { margin: 1in; size: A4; }
+        body { font-family: 'Times New Roman', serif; }
+    </style>
+</head>
+<body class="bg-gray-50 p-8 max-w-4xl mx-auto">
+        <div id="printContent" class="bg-white shadow-2xl rounded-3xl p-8 sm:p-12 w-full max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="text-center border-b-4 border-blue-800 pb-8 mb-12">
+            <div class="w-24 h-24 sm:w-32 sm:h-32 bg-blue-800 rounded-full mx-auto mb-6 flex items-center justify-center">
+                <span class="text-3xl sm:text-4xl text-white font-bold">TK</span>
+            </div>
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">TK HANIYAH</h1>
+            <p class="text-xl text-gray-600 uppercase tracking-wide">Formulir Pendaftaran Siswa Baru Tahun Ajaran 2025/2026</p>
+        </div>
+
+        <!-- No Pendaftaran -->
+        <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-6 mb-8 text-center">
+            <h2 class="text-2xl font-bold text-blue-800 mb-2">NOMOR PENDAFTARAN</h2>
+            <div id="regNumber" class="text-4xl font-black text-blue-900 uppercase tracking-wider bg-white rounded-lg px-8 py-4 shadow-lg inline-block"></div>
+            <p class="text-sm text-blue-600 mt-4">Simpan nomor ini untuk verifikasi</p>
+        </div>
+
+        <!-- Data Pendaftaran -->
+        <div class="space-y-8">
+            <!-- Data Anak -->
+            <div class="border-l-8 border-blue-500 bg-blue-50 p-8 rounded-r-3xl">
+                <h3 class="text-2xl font-bold text-blue-900 mb-6 flex items-center">
+                    <span class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mr-4 text-xl text-white font-bold">1</span>
+                    DATA ANAK
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-lg">
+                    <div><strong>Nama Lengkap:</strong> <span id="nama_anak">-</span></div>
+                    <div><strong>Jenis Kelamin:</strong> <span id="jenis_kelamin">-</span></div>
+                    <div><strong>Tempat, Tanggal Lahir:</strong> <span id="ttl">-</span></div>
+                    <div><strong>Alamat:</strong> <span id="alamat">-</span></div>
+                </div>
+            </div>
+
+            <!-- Data Orang Tua -->
+            <div class="border-l-8 border-green-500 bg-green-50 p-8 rounded-r-3xl">
+                <h3 class="text-2xl font-bold text-green-900 mb-6 flex items-center">
+                    <span class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mr-4 text-xl text-white font-bold">2</span>
+                    DATA ORANG TUA / WALI
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-lg">
+                    <div><strong>Nama Ayah/Wali:</strong> <span id="nama_ayah">-</span></div>
+                    <div><strong>Nama Ibu:</strong> <span id="nama_ibu">-</span></div>
+                    <div><strong>No. KTP Orang Tua:</strong> <span id="ktp_ortu">-</span></div>
+                    <div><strong>No. HP/WhatsApp:</strong> <span id="no_hp">-</span></div>
+                </div>
+            </div>
+
+            <!-- Berkas Upload -->
+            <div class="border-l-8 border-orange-500 bg-orange-50 p-8 rounded-r-3xl">
+                <h3 class="text-2xl font-bold text-orange-900 mb-6 flex items-center">
+                    <span class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center mr-4 text-xl text-white font-bold">3</span>
+                    BERKAS YANG DIUPLOAD
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-lg">
+                    <div><strong>✓ Akte Kelahiran:</strong> <span id="akte_name">Uploaded</span></div>
+                    <div><strong>✓ Kartu Keluarga:</strong> <span id="kk_name">Uploaded</span></div>
+                    <div><strong>✓ KTP Orang Tua:</strong> <span id="ktp_name">Uploaded</span></div>
+                    <div><strong>✓ Pas Foto 3x4:</strong> <span id="foto_name">Uploaded</span></div>
+                </div>
+                <div class="mt-6 p-4 bg-white rounded-xl border-2 border-dashed border-gray-300">
+                    <p class="text-sm text-gray-600 italic">File berkas tersimpan aman di sistem dan dapat diakses admin untuk verifikasi</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Cetak -->
+        <div class="mt-16 pt-8 border-t-4 border-gray-300 text-center">
+            <p class="text-xl font-semibold text-gray-700 mb-2">Tanggal Pendaftaran:</p>
+            <p id="timestamp" class="text-2xl font-bold text-gray-800"></p>
+            <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <div class="text-center">
+                    <p class="text-sm uppercase font-semibold text-gray-600">Status</p>
+                    <p class="text-xl font-bold text-yellow-600 bg-yellow-100 px-4 py-2 rounded-full">MENUNGGU VERIFIKASI</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-sm uppercase font-semibold text-gray-600">Kontak</p>
+                    <p class="text-lg font-bold">WhatsApp: 0812-3456-7890</p>
+                    <p class="text-sm text-gray-600">Admin TK Haniyah</p>
+                </div>
+            </div>
+            <p class="text-sm text-gray-500 mt-8">
+                * Cetak 2 lembar: 1 untuk arsip sekolah, 1 untuk orang tua<br>
+                * Hubungi admin dalam 1-3 hari kerja untuk konfirmasi
+            </p>
+        </div>
+    </div>
+
+    <!-- Controls No-Print -->
+    <div class="no-print fixed bottom-4 right-4 space-x-2">
+        <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-bold shadow-lg">🖨️ CETAK</button>
+        <a href="index.html" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-xl font-bold shadow-lg">🏠 Kembali</a>
+    </div>
+
+    <script>
+        // Load data from session
+        const urlParams = new URLSearchParams(window.location.search);
+        const regNum = urlParams.get('reg');
+        const printData = JSON.parse(sessionStorage.getItem('printData') || '{}');
+        
+        if (printData.regNumber || regNum) {
+            document.getElementById('regNumber').textContent = printData.regNumber || regNum;
+            document.getElementById('nama_anak').textContent = printData.nama_anak || 'N/A';
+            document.getElementById('jenis_kelamin').textContent = printData.jenis_kelamin || 'N/A';
+            document.getElementById('ttl').textContent = `${printData.tempat_lahir || ''}, ${printData.tanggal_lahir ? new Date(printData.tanggal_lahir).toLocaleDateString('id-ID') : 'N/A'}` || 'N/A';
+            document.getElementById('alamat').textContent = printData.alamat || 'N/A';
+            document.getElementById('nama_ayah').textContent = printData.nama_ayah || 'N/A';
+            document.getElementById('nama_ibu').textContent = printData.nama_ibu || 'N/A';
+            document.getElementById('ktp_ortu').textContent = printData.ktp_ortu || 'N/A';
+            document.getElementById('no_hp').textContent = printData.no_hp || 'N/A';
+            
+            // File names (filename from FormData not available in session, show generic)
+            document.getElementById('akte_name').textContent = printData.akte_kelahiran || 'Uploaded';
+            document.getElementById('kk_name').textContent = printData.kartu_keluarga || 'Uploaded';
+            document.getElementById('ktp_name').textContent = printData.ktp_ortu || 'Uploaded';
+            document.getElementById('foto_name').textContent = printData.pas_foto || 'Uploaded';
+            
+            document.getElementById('timestamp').textContent = new Date().toLocaleDateString('id-ID', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        } else {
+            document.body.innerHTML = '<h1 class="text-3xl text-center mt-20">Data pendaftaran tidak ditemukan</h1>';
+        }
+    </script>
+</body>
+</html>

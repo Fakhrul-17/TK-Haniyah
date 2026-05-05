@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin - TK Haniyah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .glass { 
+            background: rgba(255,255,255,0.1); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255,255,255,0.2); 
+        }
+        body { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); 
+            min-height: 100vh;
+        }
+        .shake { animation: shake 0.5s ease-in-out; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    <div class="glass max-w-md w-full rounded-3xl p-10 shadow-2xl">
+        <div class="text-center mb-10">
+            <div class="w-24 h-24 mx-auto mb-6 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-sm">
+                <svg class="w-12 h-12 text-white drop-shadow-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+            </div>
+            <h1 class="text-3xl lg:text-4xl font-black text-white mb-3 drop-shadow-2xl">Admin Login</h1>
+            <p class="text-xl text-white/90 font-medium drop-shadow-lg">TK Haniyah Pendaftaran System</p>
+        </div>
+
+        <form id="loginForm" class="space-y-6">
+            <div>
+                <label class="block text-white/90 font-semibold mb-3 text-lg">Username</label>
+                <input type="text" id="username" required class="w-full px-6 py-4 bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl text-white placeholder-white/60 font-semibold focus:ring-4 focus:ring-white/30 focus:border-white/50 transition-all text-lg" placeholder="admin">
+            </div>
+            <div class="relative">
+                <label class="block text-white/90 font-semibold mb-3 text-lg">Password</label>
+                <input type="password" id="password" required class="w-full px-6 py-4 bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl text-white placeholder-white/60 font-semibold focus:ring-4 focus:ring-white/30 focus:border-white/50 transition-all text-lg pr-12" placeholder="password">
+                <button type="button" onclick="togglePassword()" class="absolute right-4 top-14 text-white/70 hover:text-white transition-colors">
+                    <svg id="eyeIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                </button>
+            </div>
+            
+            <button type="submit" class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-black text-xl py-5 px-8 rounded-2xl shadow-2xl hover:shadow-3xl transition-all transform hover:-translate-y-1">
+                <span id="loginText">🚀 Masuk Dashboard</span>
+                <span id="loadingSpinner" class="hidden">
+                    <svg class="animate-spin -ml-1 mr-3 h-6 w-6 inline" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Memuat...
+                </span>
+            </button>
+        </form>
+
+        <div id="errorMessage" class="hidden mt-6 p-4 bg-red-500/20 border border-red-500/50 text-red-200 rounded-2xl text-center font-semibold shake">
+            Username atau password salah!
+        </div>
+
+        <div id="successMessage" class="hidden mt-6 p-4 bg-emerald-500/20 border border-emerald-500/50 text-emerald-200 rounded-2xl text-center font-semibold">
+            Login berhasil! Redirecting...
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_USER = 'admin';
+        const ADMIN_PASS = 'admin123';
+
+        function togglePassword() {
+            const password = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+            if (password.type === 'password') {
+                password.type = 'text';
+                eyeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L19 19M4 4h16M4 4v16M4 4l16 16"/>';
+            } else {
+                password.type = 'password';
+                eyeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>';
+            }
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const loginText = document.getElementById('loginText');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+
+            loginText.classList.add('hidden');
+            loadingSpinner.classList.remove('hidden');
+
+            setTimeout(() => {
+                if (username === ADMIN_USER && password === ADMIN_PASS) {
+                    loadingSpinner.classList.add('hidden');
+                    loginText.classList.remove('hidden');
+                    successMessage.classList.remove('hidden');
+                    errorMessage.classList.add('hidden');
+                    
+                    // Save login session
+                    localStorage.setItem('tkAdminLoggedIn', 'true');
+                    sessionStorage.setItem('tkAdminSession', Date.now().toString());
+                    
+                    // Redirect to dashboard
+                    setTimeout(() => {
+                        window.location.href = 'admin.html';
+                    }, 1500);
+                } else {
+                    loadingSpinner.classList.add('hidden');
+                    loginText.classList.remove('hidden');
+                    successMessage.classList.add('hidden');
+                    errorMessage.classList.remove('hidden');
+                    errorMessage.classList.add('shake');
+                    
+                    setTimeout(() => {
+                        errorMessage.classList.remove('shake');
+                    }, 500);
+                }
+            }, 1200);
+        });
+
+        // Check if already logged in
+        if (localStorage.getItem('tkAdminLoggedIn') === 'true') {
+            window.location.href = 'admin.html';
+        }
+    </script>
+</body>
+</html>
+
